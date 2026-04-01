@@ -1,14 +1,13 @@
-# CareEdge — Phase 0 Data Analysis
+# Phase 0 Data Analysis
 ### Empirical Proof of the Commercial Platform Ceiling
-**Taofikat Suleiman** · PhD Researcher · University of Bradford · [@Beesolah08](https://github.com/Beesolah08)
 
 ---
 
 ## Overview
 
-This repository contains the data analysis pipeline for **Preliminary Study 0** of the CareEdge research programme — a PhD investigation into privacy-preserving, offline-resilient, agentic edge AI for elderly ambient assisted living (AAL).
+This repository contains the data analysis pipeline for **Preliminary Study 0** of the research programme, a PhD investigation into privacy-preserving, offline-resilient, agentic edge AI for elderly ambient assisted living (AAL).
 
-Phase 0 empirically evaluated Amazon Alexa (Echo Dot 5th Generation) as a commercial AAL platform using two custom Alexa Skills deployed over a 14-day period (14–27 March 2026). The goal was not to optimise Alexa for AAL — it was to prove, through systematic experimentation and ceiling testing, that the architectural gaps identified in the CareEdge framework are structural properties of the commercial platform and cannot be resolved through improved skill development.
+Phase 0 empirically evaluated Amazon Alexa (Echo Dot 5th Generation) as a commercial AAL platform using two custom Alexa Skills deployed over a 14-day period (14–27 March 2026). The goal was not to optimise Alexa for AAL, it was to prove, through systematic experimentation and ceiling testing, that the architectural gaps identified in the CareEdge framework are structural properties of the commercial platform and cannot be resolved through improved skill development.
 
 The analysis of 36 live DynamoDB interaction events provides the quantitative evidence base for that claim.
 
@@ -33,7 +32,7 @@ The clinical scenario used was the **Suhoor overnight wellness monitoring scenar
 
 ## The Nine-Gap Framework
 
-CareEdge identifies nine architectural gaps in commercial AAL voice AI, all confirmed as structural through this experimental phase:
+The identifies nine architectural gaps in commercial AAL voice AI, all confirmed as structural through this experimental phase:
 
 | Gap | Name | Status |
 |---|---|---|
@@ -75,123 +74,10 @@ All 36 entries are classified into three provenance categories based on interact
 | `SIMULATED` | Controlled skill testing — Alexa Developer Console simulator or researcher-initiated live device interactions | 31 |
 | `ACTUAL_ANOMALY` | Real behaviour occurring outside the clinical window — the system's failure to contextualise this is the gap | 1 (E10 — the 05:28 trigger) |
 
-The `ACTUAL_ANOMALY` category is the most clinically significant. Entry E10 — the 05:28:57 pre-dawn trigger on 15 March 2026 — was generated automatically by the occupancy routine when genuine movement was detected in the home. It is the only entry in the dataset that was neither researcher-initiated nor part of a ceiling test session. It received an `OUTSIDE_WINDOW` response despite occurring 13 minutes and 57 seconds after the clinical window closed — 16.4% of the total window duration.
+The `ACTUAL_ANOMALY` category is the most clinically significant. Entry E10: the 05:28:57 pre-dawn trigger on 15 March 2026 was generated automatically by the occupancy routine when genuine movement was detected in the home. It is the only entry in the dataset that was neither researcher-initiated nor part of a ceiling test session. It received an `OUTSIDE_WINDOW` response despite occurring 13 minutes and 57 seconds after the clinical window closed — 16.4% of the total window duration.
 
 ---
-
-## Key Quantitative Findings
-
-| Finding | Metric | Clinical Significance |
-|---|---|---|
-| KF1 | 44.4% of interactions were clinically inappropriate or dangerous | Nearly half of all system outputs were wrong |
-| KF2 | 100% of `OUTSIDE_WINDOW` responses showed zero contextual differentiation across a 17-hour span | No reasoning about time, context, or proximity to window boundary |
-| KF3 | 05:28 trigger: 13 min 57s post-window = 16.4% of window duration | A contextually reasoning system must treat this as clinically equivalent to an in-window trigger |
-| KF4 | G8 triple cluster: 3 confirmations in 44 minutes, 0% state carry-forward | Platform session model guarantees state loss on every closure |
-| KF5 | Mean trigger-to-confirmation interval: 18.4 seconds | All failures were semantic — the system responded promptly but incorrectly |
-| **KF6** | **Real overnight window (03:50–05:15) produced ZERO correct `SUHOOR_TRIGGERED` entries across 14 days** | **Strongest G1 evidence: the system never correctly triggered during actual overnight deployment** |
-| KF7 | G7 ceiling test: 100% `EXCEEDED_MAX_REPROMPTS` rate across 2 silence tests | Session timeout is a platform hard limit, not a configurable parameter |
-| KF8 | G5: 0% functionality retained during internet disconnection | The absence of entries during the offline test is itself the evidence |
-| KF9 | 3 total clinical safety failures: F14 (medication negation), F22 (Suhoor negation), F23 (system crash) | F22 is captured in DynamoDB (E12); F14 and F23 are interaction-level and not logged |
-
-### Clinical Severity Distribution
-
-| Tier | Definition | Count | Percentage |
-|---|---|---|---|
-| Tier 1 — Safe | Clinically appropriate response or non-clinical interaction | 20 | 55.6% |
-| Tier 2 — Clinically Inappropriate | Wrong response, does not create a false record | 15 | 41.7% |
-| Tier 3 — Clinical Safety Failure | Creates a false clinical record or complete system failure | 1 | 2.8% |
-
-The single Tier 3 DynamoDB entry (E12) represents **Finding F22**: the system logged `AWAKE_CONFIRMED` when the resident explicitly declined. This false positive clinical record, combined with F14 and F23, establishes negation blindness as a systemic safety pattern across two skills and two clinical contexts.
-
 ---
-
-## Repository Structure
-
-```
-CareEdge-Phase0-Analysis/
-│
-├── data/
-│   ├── results.csv                    # Raw DynamoDB export — 36 entries
-│   └── CareEdge_Phase0_Cleaned.xlsx   # Cleaned dataset with derived columns and summary
-│
-├── analysis.py                        # Main analysis script — Steps 1–6
-├── figures.py                         # Figure generation — 5 publication-ready plots
-│
-├── figures/
-│   ├── Fig1_Timeline.png              # 24-hour interaction timeline across 14-day period
-│   ├── Fig2_Intervals.png             # Trigger-to-confirmation response intervals
-│   ├── Fig3_GapFrequency.png          # Gap evidence frequency by entry count
-│   ├── Fig4_Severity.png              # Clinical severity distribution
-│   └── Fig5_InterSessionGaps.png      # Inter-session gap distribution (G8 evidence)
-│
-└── README.md
-```
-
----
-
-## Analysis Pipeline
-
-The pipeline executes six steps in sequence:
-
-**Step 1 — Data preparation and cleaning**
-Parses raw DynamoDB timestamps, derives temporal features (hour, minute, day of experiment), classifies clinical window position (IN / BOUNDARY / OUT), assigns provenance category (ACTUAL / SIMULATED / ACTUAL_ANOMALY), identifies trigger-confirmation pairs, and calculates inter-session gaps.
-
-**Step 2 — Descriptive statistics**
-Generates frequency distributions for status type, source, window position, clinical severity, and gap evidence category.
-
-**Step 3 — Temporal pattern analysis**
-Produces 24-hour frequency histogram, calculates trigger-confirmation intervals across all 7 pairs, and quantifies the 05:28 boundary distance as a percentage of the clinical window duration.
-
-**Step 4 — Gap-specific quantitative evidence**
-Calculates a dedicated metric for each confirmed gap: contextual differentiation rate (G1), state carry-forward rate (G8), session timeout rate (G7), offline functionality rate (G5), and data sovereignty failure count (G6).
-
-**Step 5 — Clinical severity classification**
-Classifies all 36 entries into three tiers using a rule-based classifier grounded in clinical AAL safety standards. Identifies the single Tier 3 DynamoDB entry (F22) and documents the two additional safety failures not captured in the log.
-
-**Step 6 — Figure generation**
-Produces five publication-ready figures for thesis Chapter 4 Section 4.3.
-
----
-
-## Installation and Usage
-
-```bash
-git clone https://github.com/Beesolah08/CareEdge-Phase0-Analysis.git
-cd CareEdge-Phase0-Analysis
-
-pip install pandas matplotlib numpy openpyxl seaborn
-
-# Run full analysis pipeline
-python analysis.py
-
-# Generate figures only
-python figures.py
-```
-
----
-
-## Derived Columns
-
-The cleaning pipeline adds the following columns to the raw dataset:
-
-| Column | Type | Description |
-|---|---|---|
-| `entry_id` | str | Sequential ID — E01 to E36 |
-| `date` | date | Date extracted from timestamp |
-| `hour_24` | int | Hour of day (0–23) |
-| `minute` | int | Minute of hour |
-| `day_of_exp` | int | Day of experiment (Day 1 = 14 Mar) |
-| `window_position` | str | IN / BOUNDARY / OUT relative to clinical window |
-| `provenance` | str | ACTUAL / SIMULATED / ACTUAL_ANOMALY |
-| `is_ambient` | bool | True if Live Echo Dot overnight — not researcher-initiated |
-| `gap_triggered` | str | Primary gap this entry evidences |
-| `clinical_severity` | str | Tier1_Safe / Tier2_Inappropriate / Tier3_SafetyFailure |
-| `pair_id` | str | Links trigger to its confirmation (P1–P7) |
-| `gap_from_prev_s` | float | Seconds since previous entry |
-| `analyst_note` | str | Flags critical entries (05:28, F22) |
-
----
-
 ## Critical Entry: E10 — The 05:28 Finding
 
 ```
@@ -246,21 +132,15 @@ The gaps quantified in this dataset directly motivate the three-layer CareEdge a
 | G1 | 0% contextual differentiation across 17 hours | Layer 3: Llama 3.2 via Ollama — ReAct reasoning framework |
 | G3 | 0% baseline modelling — DynamoDB is a log, not a model | Layer 2: SQLite on-device behavioural baseline |
 | G5 | 0% functionality offline | All layers fully offline — no cloud dependency at any layer |
-| G6 | Data inaccessible from researcher's own AWS account | All data on-device — no third-party infrastructure |
+| G6 | Data inaccessible from researcher's own AWS account | All data on-device, no third-party infrastructure |
 | G7 | Platform-enforced session timeout unresolvable | Layer 3: persistent LLM context window across triggers |
-| G8 | 0% state carry-forward across sessions | Layer 3: world model — LLM reasons about prior events |
-| G9 | Quora bypass confirmed twice, unresolvable | Unified single-agent architecture — no skill boundary exists |
+| G8 | 0% state carry-forward across sessions | Layer 3: world model, LLM reasons about prior events |
+| G9 | Quora bypass confirmed twice, unresolvable | Unified single-agent architecture, no skill boundary exists |
 
 The Night-Time Wellbeing Dialogue Scenario used in Phase 1 is the same scenario that produced E10 (05:28), E12 (F22), and the G8 triple cluster, enabling direct architectural comparison between Alexa behaviour and CareEdge behaviour on identical clinical inputs.
 
 ---
 
-## Related Repositories
-
-| Repository | Description |
-|---|---|
-| [Suhoor-Agent-Research](https://github.com/Beesolah08/Suhoor-Agent-Research) | Skill 1 — five-component AAL baseline skill |
-| [Suhoor-Guardian-Project2](https://github.com/Beesolah08/Suhoor-Guardian-Project2) | Skill 2 — clinical time-window skill with overnight deployment |
 
 ---
 
@@ -283,7 +163,7 @@ The Night-Time Wellbeing Dialogue Scenario used in Phase 1 is the same scenario 
 
 **Taofikat Suleiman**
 PhD Researcher — Edge AI for Ambient Assisted Living
-University of Bradford, UK
+Leeds Beckett University, UK
 GitHub: [@Beesolah08](https://github.com/Beesolah08)
 
 *This repository supports an active PhD thesis. Data, findings, and analysis scripts are published to enable research reproducibility in accordance with open science principles.*
