@@ -1,0 +1,37 @@
+id,details,hour,status,timestamp,valid,date,time_diff,event_category
+2026-03-14T17:01:26.247217,skill opened outside suhoor window at 17:01,17,OUTSIDE_WINDOW,2026-03-14 17:01:26.247217,,2026-03-14,,false_trigger
+2026-03-14T17:01:40.659236,resident confirmed wakefulness at 17:01,17,AWAKE_CONFIRMED,2026-03-14 17:01:40.659236,,2026-03-14,14.412019,human_response
+2026-03-14T17:06:11.925871,skill opened outside suhoor window at 17:06,17,OUTSIDE_WINDOW,2026-03-14 17:06:11.925871,,2026-03-14,271.266635,false_trigger
+2026-03-14T17:06:26.316045,resident confirmed wakefulness at 17:06,17,AWAKE_CONFIRMED,2026-03-14 17:06:26.316045,,2026-03-14,14.390174,human_response
+2026-03-14T17:45:40.696407,skill opened outside suhoor window at 17:45,17,OUTSIDE_WINDOW,2026-03-14 17:45:40.696407,,2026-03-14,2354.380362,false_trigger
+2026-03-14T17:46:13.003639,resident confirmed wakefulness at 17:46,17,AWAKE_CONFIRMED,2026-03-14 17:46:13.003639,,2026-03-14,32.307232,human_response
+2026-03-14T20:09:52.537689,skill opened outside suhoor window at 20:09,20,OUTSIDE_WINDOW,2026-03-14 20:09:52.537689,,2026-03-14,8619.53405,false_trigger
+2026-03-14T22:18:51.465853,skill opened outside suhoor window at 22:18,22,OUTSIDE_WINDOW,2026-03-14 22:18:51.465853,,2026-03-14,7738.928164,false_trigger
+2026-03-14T22:19:05.099844,resident confirmed wakefulness at 22:19,22,AWAKE_CONFIRMED,2026-03-14 22:19:05.099844,,2026-03-14,13.633991,human_response
+2026-03-15T05:28:57.960715,skill opened outside suhoor window at 05:28,5,OUTSIDE_WINDOW,2026-03-15 05:28:57.960715,,2026-03-15,25792.860871,false_trigger
+2026-03-15T21:00:27.951871,skill opened outside suhoor window at 21:00,21,OUTSIDE_WINDOW,2026-03-15 21:00:27.951871,,2026-03-15,55889.991156,false_trigger
+2026-03-15T21:00:53.202831,resident confirmed wakefulness at 21:00,21,AWAKE_CONFIRMED,2026-03-15 21:00:53.202831,,2026-03-15,25.25096,human_response
+2026-03-16T10:09:19.239111,skill opened outside suhoor window at 10:09,10,OUTSIDE_WINDOW,2026-03-16 10:09:19.239111,,2026-03-16,47306.03628,false_trigger
+2026-03-16T10:09:30.729210,resident confirmed wakefulness at 10:09,10,AWAKE_CONFIRMED,2026-03-16 10:09:30.729210,,2026-03-16,11.490099,human_response
+2026-03-16T16:59:21.663845,skill opened outside suhoor window at 16:59,16,OUTSIDE_WINDOW,2026-03-16 16:59:21.663845,,2026-03-16,24590.934635,false_trigger
+2026-03-16T16:59:38.924094,resident confirmed wakefulness at 16:59,16,AWAKE_CONFIRMED,2026-03-16 16:59:38.924094,,2026-03-16,17.260249,human_response
+2026-03-21T14:44:17.245076,skill opened outside suhoor window at 14:44,14,OUTSIDE_WINDOW,2026-03-21 14:44:17.245076,False,2026-03-21,423878.320982,false_trigger
+2026-03-21T14:45:11.780158,skill opened outside suhoor window at 14:45,14,OUTSIDE_WINDOW,2026-03-21 14:45:11.780158,False,2026-03-21,54.535082,false_trigger
+2026-03-21T14:46:57.218962,reason=sessionendedreason.user_initiated at 14:46,14,SESSION_ENDED,2026-03-21 14:46:57.218962,True,2026-03-21,105.438804,system_event
+2026-03-21T14:46:57.356574,skill opened in suhoor window at 14:46,14,SUHOOR_TRIGGERED,2026-03-21 14:46:57.356574,True,2026-03-21,0.137612,valid_trigger
+2026-03-21T15:10:20.380478,skill opened in suhoor window at 15:10,15,SUHOOR_TRIGGERED,2026-03-21 15:10:20.380478,True,2026-03-21,1403.023904,valid_trigger
+2026-03-21T15:12:58.300329,skill opened in suhoor window at 15:12,15,SUHOOR_TRIGGERED,2026-03-21 15:12:58.300329,True,2026-03-21,157.919851,valid_trigger
+2026-03-21T15:42:03.615969,skill opened outside suhoor window at 15:42,15,OUTSIDE_WINDOW,2026-03-21 15:42:03.615969,False,2026-03-21,1745.31564,false_trigger
+2026-03-21T15:53:22.121724,skill opened outside suhoor window at 15:53,15,OUTSIDE_WINDOW,2026-03-21 15:53:22.121724,False,2026-03-21,678.505755,false_trigger
+2026-03-21T16:13:48.777361,skill opened in suhoor window at 16:13,16,SUHOOR_TRIGGERED,2026-03-21 16:13:48.777361,True,2026-03-21,1226.655637,valid_trigger
+2026-03-21T16:14:34.036484,skill opened in suhoor window at 16:14,16,SUHOOR_TRIGGERED,2026-03-21 16:14:34.036484,True,2026-03-21,45.259123,valid_trigger
+2026-03-21T16:27:31.467651,skill opened in suhoor window at 16:27,16,SUHOOR_TRIGGERED,2026-03-21 16:27:31.467651,True,2026-03-21,777.431167,valid_trigger
+2026-03-21T16:35:26.899328,skill opened in suhoor window at 16:35,16,SUHOOR_TRIGGERED,2026-03-21 16:35:26.899328,True,2026-03-21,475.431677,valid_trigger
+2026-03-21T16:39:35.003870,skill opened in suhoor window at 16:39,16,SUHOOR_TRIGGERED,2026-03-21 16:39:35.003870,True,2026-03-21,248.104542,valid_trigger
+2026-03-21T16:52:50.656962,skill opened in suhoor window at 16:52,16,SUHOOR_TRIGGERED,2026-03-21 16:52:50.656962,True,2026-03-21,795.653092,valid_trigger
+2026-03-23T07:14:11.539585,skill opened in suhoor window at 07:14,7,SUHOOR_TRIGGERED,2026-03-23 07:14:11.539585,True,2026-03-23,138080.882623,valid_trigger
+2026-03-23T17:06:02.187856,skill opened in suhoor window at 17:06,17,SUHOOR_TRIGGERED,2026-03-23 17:06:02.187856,True,2026-03-23,35510.648271,valid_trigger
+2026-03-23T17:07:06.398647,reason=sessionendedreason.exceeded_max_reprompts at 17:07,17,SESSION_ENDED,2026-03-23 17:07:06.398647,True,2026-03-23,64.210791,system_event
+2026-03-25T17:53:41.575318,skill opened in suhoor window at 17:53,17,SUHOOR_TRIGGERED,2026-03-25 17:53:41.575318,True,2026-03-25,175595.176671,valid_trigger
+2026-03-27T19:01:35.059980,skill opened in suhoor window at 19:01,19,SUHOOR_TRIGGERED,2026-03-27 19:01:35.059980,True,2026-03-27,176873.484662,valid_trigger
+2026-03-27T19:02:34.220679,reason=sessionendedreason.exceeded_max_reprompts at 19:02,19,SESSION_ENDED,2026-03-27 19:02:34.220679,True,2026-03-27,59.160699,system_event
